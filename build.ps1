@@ -4,11 +4,12 @@ $ErrorActionPreference = "Stop"
 $SRC = $PSScriptRoot
 $VERSION_ROOT = $SRC
 $OUT = Join-Path $VERSION_ROOT "build"
-$SDK = "D:\GlassTV\sdk"
+# GitHub Actions sets these three; on this PC they are empty.
+$SDK = if ($env:NANOS_SDK) { $env:NANOS_SDK } else { "D:\GlassTV\sdk" }
 $BT = Join-Path $SDK "build-tools\34.0.0"
-$JDK = "D:\GlassTV\tools\jdk-17.0.20.1+1"
+$JDK = if ($env:NANOS_JDK) { $env:NANOS_JDK } else { "D:\GlassTV\tools\jdk-17.0.20.1+1" }
 $ANDROID_JAR = Join-Path $SDK "platforms\android-34\android.jar"
-$KEY = "D:\GlassTV\tools\material-tv-debug.keystore"
+$KEY = if ($env:NANOS_KEY) { $env:NANOS_KEY } else { "D:\GlassTV\tools\material-tv-debug.keystore" }
 $ADB = Join-Path $SDK "platform-tools\adb.exe"
 
 $env:JAVA_HOME = $JDK

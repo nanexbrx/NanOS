@@ -18,6 +18,8 @@ Launcher Android TV: poster lagu yang sedang diputar memenuhi layar dengan lirik
 .\build.ps1 -Install   # sekaligus memasang ke TV yang tersambung lewat ADB
 ```
 
+APK terbaru juga dibangun oleh GitHub Actions di setiap push ke `main` dan ada di halaman **Releases**.
+
 Pemasangan pertama di TV baru: `./install.sh <ip-tv>` juga memberi izin yang diperlukan. ID paket tetap
 `com.rampey.materialtv`, jadi NanOS memperbarui GlassTV yang sudah terpasang beserta izin dan isi Dock-nya.
 
