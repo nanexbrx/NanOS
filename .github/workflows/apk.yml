@@ -14,8 +14,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: "17" }
 
       - name: Android SDK 34
@@ -51,6 +51,16 @@ jobs:
           $env:NANOS_SDK = $env:ANDROID_HOME
           $env:NANOS_JDK = $env:JAVA_HOME
           .\build.ps1
+
+      # Fingerprint of the certificate on the TV; public, not a secret.
+      - name: Cocokkan tanda tangan
+        if: steps.key.outputs.real == 'true'
+        shell: pwsh
+        run: |
+          $apk = Get-Item build\NanOS-*.apk
+          $out = (& "$env:ANDROID_HOME\build-tools\34.0.0\apksigner.bat" verify --print-certs $apk.FullName) -join "`n"
+          if ($LASTEXITCODE -ne 0 -or $out -notmatch "13b10787de1d5a080c59f9f0864d889541065f618dd04a51466f3f0c2ba6c7a0") { Write-Output "::error::Kuncinya bukan kunci NanOS di TV."; exit 1 }
+          "Tanda tangan sama dengan NanOS di TV."
 
       - name: Rilis
         if: steps.key.outputs.real == 'true'
