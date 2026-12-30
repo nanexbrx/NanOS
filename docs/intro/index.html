@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>Intro NanOS</title><style>@font-face{font-family:G;src:url(../../assets/GoogleSansFlex.ttf);font-weight:100 900}body{margin:0;background:#000}canvas{width:100vw;display:block}</style><canvas width=1920 height=1080></canvas><script src=intro.js></script><script>
+const c=document.querySelector('canvas').getContext('2d');let home=null;
+window.frame=t=>{draw(c,Math.min(t,OUT),c01((t-OUT)/EXIT),home)};
+window.ready=(async()=>{await document.fonts.load('600 100px G');const i=new Image();i.src='home.png';try{await i.decode();home=i}catch(e){}})();
+if(!location.hash)ready.then(()=>{const s=performance.now();(function f(){const t=((performance.now()-s)/1000)%5.2;frame(t);requestAnimationFrame(f)})()});
+</script>

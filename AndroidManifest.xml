@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.rampey.materialtv">
+  <uses-feature android:name="android.software.leanback" android:required="false" />
+  <!-- Lyrics (LRCLIB, LiriQo) and linked artwork use HTTPS. -->
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <!-- Android 11+ package visibility: only apps with a TV or phone launcher entry. -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+    <intent>
+      <action android:name="android.service.dreams.DreamService" />
+    </intent>
+  </queries>
+  <!-- Per-app screen time, read on the TV only, to order the apps on first run (granted over ADB by install.sh). -->
+  <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+  <!-- Read app-published Android TV Preview / Watch Next recommendations. Grant via ADB on supported TVs. -->
+  <uses-permission android:name="android.permission.READ_TV_LISTINGS" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- Do Not Disturb switch in quick controls. -->
+  <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <!-- iPhone as a Bluetooth remote (off until switched on in Pengaturan). -->
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+  <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+  <application android:label="NanOS" android:icon="@drawable/icon" android:banner="@drawable/banner" android:allowBackup="false" android:theme="@style/HomeTheme">
+    <activity android:name=".HomeActivity" android:exported="true" android:launchMode="singleTask" android:stateNotNeeded="true" android:clearTaskOnLaunch="true" android:excludeFromRecents="true" android:screenOrientation="landscape" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <intent-filter android:priority="10">
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.HOME" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+    </activity>
+    <activity android:name=".WakeActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    <!-- Keeps the camera sign-in from expiring. -->
+    <service android:name=".CctvSession" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+    <!-- Lets the home screen see which app is playing media (Now Playing card). Reads no notifications. -->
+    <service android:name=".MediaListener" android:exported="true" android:label="NanOS: lagu yang diputar" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+      </intent-filter>
+    </service>
+    <!-- The screensaver: clock, date, the drifting shape, colors that glide between Material palettes. -->
+    <service android:name=".Screensaver" android:exported="true" android:label="Jam NanOS" android:permission="android.permission.BIND_DREAM_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.dreams.DreamService" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+    </service>
+    <!-- Sends the remote's Home button, and any return to Google TV's home screen, here. -->
+    <service android:name=".HomeKeyService" android:exported="true" android:label="NanOS: tombol Home" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService" />
+      </intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/home_key_service" />
+    </service>
+  </application>
+</manifest>

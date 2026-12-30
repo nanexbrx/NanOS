@@ -1,0 +1,8 @@
+build/
+*.apk
+*.jks
+.DS_Store
+graphify-out/
+*.keystore
+*.p12
+__pycache__/
